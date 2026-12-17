@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Music Playroom">
+<meta name="theme-color" content="#f6f3eb"><title>Five-Minute Music · George Piano Studio</title>
+<style>
+:root{--paper:#f6f3eb;--ink:#203b36;--muted:#66716a;--line:#dcded3;--green:#204e42;--lime:#d8ee9a;--coral:#b84b32;--soft:#eceee4;--white:#fffef9;--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Avenir Next","Nunito","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55}button,select{font:inherit;color:inherit}button{cursor:pointer;min-height:48px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:1px solid var(--line);border-radius:13px;background:var(--white);padding:11px 20px;font-weight:650;transition:background .15s,transform .15s}button:hover{background:#edf1e4}button:active{transform:translateY(1px)}button:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:3px}button:disabled{opacity:.45;cursor:default;transform:none}
+.primary{background:var(--green);border-color:var(--green);color:white}
+.primary:hover{background:#173e34}
+.accent{background:var(--lime);border-color:#c5da8b}
+.quiet{background:transparent}
+.tiny{font-size:13px}
+.muted{color:var(--muted)}
+.top{max-width:1380px;margin:auto;padding:23px 34px 20px;display:flex;align-items:center;gap:22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:13px;align-items:center}
+.brandmark{width:42px;height:44px;background:var(--ink);border-radius:10px;display:flex;gap:3px;padding:8px}
+.brandmark i{background:var(--white);width:7px;border-radius:0 0 2px 2px;position:relative}
+.brandmark i:nth-child(-n+2):after{content:'';position:absolute;right:-4px;top:0;width:5px;height:16px;background:var(--ink);z-index:1}
+.brand strong{font-size:17px;display:block;letter-spacing:.03em}
+.brand small{font-size:10px;letter-spacing:.13em;color:var(--muted)}
+.session{margin-left:auto;display:flex;align-items:center;gap:10px}
+.session-clock{display:flex;flex-direction:column;align-items:flex-end;margin-right:5px}
+.session-clock small{font-size:11px;color:var(--muted)}#session-time{font-variant-numeric:tabular-nums;font-size:23px;line-height:1.1;font-weight:750}
+.icon-button{padding:9px 14px;min-width:48px}
+.layout{max-width:1380px;margin:auto;display:grid;grid-template-columns:244px minmax(0,1fr);padding:30px 34px 24px;gap:36px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:var(--muted);margin:0 0 16px}
+.nav{display:flex;flex-direction:column;gap:9px}
+.nav button{display:flex;align-items:center;gap:13px;padding:13px 15px;text-align:left;background:transparent;border-color:transparent;min-height:73px;width:100%}
+.nav button[aria-current="page"]{background:var(--green);color:white}
+.nav-number{font-size:12px;width:29px;height:29px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;flex:none;opacity:.8}
+.nav-title{font-size:15px;display:block}
+.nav small{display:block;font-size:11px;font-weight:400;opacity:.7}
+.aside-note{margin-top:30px;padding:20px 13px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.aside-note strong{color:var(--ink);font-size:13px;display:block;margin-bottom:6px}
+.content{min-width:0}
+.game-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
+.game-head .eyebrow{margin-bottom:5px;color:var(--coral)}h1{font-size:33px;line-height:1.3;letter-spacing:-.03em;margin:0}select{max-width:140px;padding:11px 30px 11px 13px;min-height:48px;background:transparent;border:1px solid var(--line);border-radius:12px;font-size:13px}
+.stage{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-height:430px}
+.stage-inner{padding:27px 30px}
+.stage-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.tag{font-size:11px;letter-spacing:.06em;font-weight:750;color:var(--green);background:var(--soft);border-radius:30px;padding:5px 11px}
+.round{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}h2{font-size:23px;margin:6px 0 8px;line-height:1.4}p{margin:8px 0}
+.lead{font-size:14px;color:var(--muted)}
+.listen-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 13px}
+.listen{display:flex;align-items:center;gap:15px;text-align:left;min-height:109px;border-radius:16px;padding:19px;background:var(--paper)}
+.listen .letter{font-family:Georgia,serif;font-size:42px;line-height:1;color:var(--green)}
+.listen strong{display:block;font-size:17px}
+.listen small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.playmark{margin-left:auto;font-size:21px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:17px}
+.actions.compact{margin-top:10px}
+.audio-status{font-size:12px;color:var(--muted);min-height:19px;margin:8px 0}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.choices button{min-height:63px;font-size:15px}
+.choice-symbol{margin-right:7px;font-size:22px;font-family:Georgia,serif}
+.feedback{margin-top:16px;padding:13px 16px;border-radius:12px;font-size:14px;background:var(--soft);min-height:48px}
+.feedback.good{background:#e5efce}
+.feedback.warn{background:#fcf0dd}
+.feedback:empty{display:none}
+.stage-footer{border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 30px;font-size:12px;color:var(--muted)}
+.teacher{display:flex;gap:11px;margin:18px 2px;font-size:12px;color:var(--muted)}
+.teacher b{white-space:nowrap;color:var(--ink)}
+.bottomline{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);letter-spacing:.04em;margin-top:24px}
+.monster-zone{display:flex;gap:30px;align-items:center;background:var(--soft);padding:18px 28px;border-bottom:1px solid var(--line)}
+.monster{width:146px;height:126px;flex:none}
+.monster-info{flex:1}
+.monster-info h2{margin:0}
+.hearts{display:flex;gap:7px;margin:10px 0}
+.heart{height:11px;border-radius:10px;background:var(--green);flex:1;max-width:67px}
+.heart.empty{background:#ced3c6}
+.rhythm-line{width:100%;height:auto;max-height:120px;display:block}
+.rhythm-wrap{background:var(--paper);border-radius:14px;margin:16px 0 8px;padding:10px 15px}
+.legend{font-size:11px;color:var(--muted)}
+.bpm{display:flex;align-items:center;gap:10px;font-size:12px}input[type=range]{accent-color:var(--green);min-height:44px;max-width:150px}
+.win{padding:45px 28px;display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:360px;text-align:center}
+.win-icon{font-size:68px;line-height:1.2}
+.win h2{font-size:29px}
+.win p{color:var(--muted);font-size:14px;max-width:390px}
+.tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0 20px}
+.ticket{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:19px 16px;position:relative;min-height:135px}
+.ticket:nth-child(2){background:#eaf0d9}
+.ticket:nth-child(3){background:#faebdf}
+.ticket small{font-size:11px;color:var(--muted);display:block;margin-bottom:19px;letter-spacing:.07em}
+.ticket-value{font-size:22px;font-weight:750;line-height:1.4;display:block}
+.creative-console{border-top:1px dashed var(--line);margin-top:25px;padding-top:21px;display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+.countdown{font-size:38px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.04em;font-weight:700;min-width:64px}
+.phase-group{flex:1;min-width:120px}
+.phase-group strong{font-size:14px}
+.phase-group small{font-size:11px;color:var(--muted);display:block}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.bar{padding:12px 10px 6px;min-width:0;text-align:left;background:var(--paper)}
+.bar small{font-size:11px;color:var(--muted);padding:0 9px}
+.bar.correct{border-color:var(--green);background:#e5efce}
+.bar.wrong{border-color:#ca9e52}
+.meter{font-size:20px;line-height:1;text-align:center;display:inline-flex;flex-direction:column;vertical-align:middle;border-right:1px solid var(--line);padding-right:12px;margin-right:10px}
+.cinema{background:#203b36;color:#fffef9;padding:27px 30px;display:grid;grid-template-columns:100px 1fr;gap:23px;align-items:center;border-bottom:7px dotted #476055}
+.scene-icon{font-size:72px;line-height:1.2;text-align:center}
+.cinema .eyebrow{color:var(--lime);margin-bottom:8px}
+.cinema h2{font-size:28px}
+.cinema p{font-size:15px;opacity:.88}
+.story-question{font-size:14px;color:var(--green);font-weight:650}
+.hint{font-size:13px;color:var(--muted);padding:11px 0}
+.session-message{background:var(--lime);color:var(--ink);padding:12px 30px;text-align:center;font-size:14px}
+.session-message:empty{display:none}dialog{background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:22px;max-width:510px;width:calc(100% - 32px);padding:28px}dialog::backdrop{background:#152a2580}dialog h2{margin-top:0}dialog p,dialog li{font-size:14px}dialog ul{padding-left:22px}details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.pulse{animation:pop .25s ease}@keyframes pop{50%{transform:scale(1.02)}}
+@media(min-width:1200px){.layout{grid-template-columns:260px minmax(0,1fr);gap:48px}
+.stage-inner{padding:32px 38px}
+.stage-footer{padding-left:38px;padding-right:38px}
+.stage{min-height:460px}}
+@media(max-width:850px){.top{padding:17px 22px}
+.layout{padding:22px;gap:23px;grid-template-columns:190px minmax(0,1fr)}
+.nav button{padding:11px 8px;gap:9px}
+.nav-title{font-size:14px}
+.stage-inner{padding:22px}
+.stage-footer{padding:14px 22px}
+.game-head h1{font-size:28px}
+.listen{padding:15px;gap:10px}
+.listen .letter{font-size:35px}
+.listen strong{font-size:15px}
+.choices button{padding:9px;font-size:13px}
+.tickets{gap:7px}
+.ticket{padding:14px 10px}
+.ticket-value{font-size:19px}
+.monster-zone{gap:15px;padding:15px 22px}
+.monster{width:115px;height:110px}
+.cinema{padding:22px;grid-template-columns:70px 1fr;gap:16px}
+.scene-icon{font-size:57px}}
+@media(max-width:680px){.top{padding:15px 16px;gap:10px;flex-wrap:wrap}
+.brand strong{font-size:15px}
+.brand small{font-size:8px}
+.brandmark{width:35px;height:38px;padding:6px}
+.session{gap:6px}
+.session-clock{margin-right:3px}
+.session-clock small{display:none}#session-time{font-size:21px}
+.session button{padding:8px 12px}
+.session #session-reset{display:none}
+.layout{display:block;padding:18px 16px}
+.sidebar>.eyebrow,.aside-note{display:none}
+.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 24px}
+.nav button{padding:9px 3px;min-height:72px;display:flex;flex-direction:column;gap:5px;border-radius:12px}
+.nav-number{border:0;width:auto;height:17px;font-size:12px}
+.nav-title{font-size:11px;white-space:nowrap}
+.nav small{display:none}
+.game-head{margin-bottom:16px}h1{font-size:27px}
+.stage-inner{padding:20px 17px}
+.stage-footer{padding:14px 17px;flex-wrap:wrap}
+.listen{padding:13px;gap:9px;min-height:94px}
+.listen-grid{gap:9px;margin-top:20px}
+.listen .letter{font-size:31px}
+.listen strong{font-size:14px}
+.listen small{font-size:10px}
+.playmark{font-size:14px}
+.choices{gap:7px}
+.choices button{font-size:12px}
+.choice-symbol{margin-right:3px;font-size:18px}
+.ticket-value{font-size:18px}
+.ticket{padding:13px 9px;min-height:122px}
+.ticket small{font-size:10px}
+.cinema{grid-template-columns:1fr;gap:6px;padding:22px}
+.scene-icon{text-align:left;font-size:50px}
+.cinema h2{font-size:25px}
+.monster-zone{padding:15px 17px;gap:13px}
+.monster{width:100px;height:100px}
+.monster-info h2{font-size:20px}
+.teacher{display:block}
+.teacher b{display:block;margin-bottom:4px}
+.bottomline{gap:15px}
+.bpm{flex-wrap:wrap}
+.bars{gap:8px}
+.bar{padding:10px 5px 4px}h2{font-size:21px}
+.stage{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.music-guide{margin-top:20px;padding:18px 20px;background:#eef2e5;border-radius:14px;font-size:14px;line-height:1.7}
+.music-guide h3{margin:0 0 6px;font-size:14px;font-weight:750;color:var(--green)}
+.music-guide h3:not(:first-child){margin-top:15px}
+.music-guide p{margin:4px 0 8px}
+.music-guide ol{padding-left:22px;margin-bottom:0}
+.music-guide li{padding:4px 0}
+.music-guide .guide-note{font-size:12px;color:var(--muted);margin:13px 0 0}
+.ticket-value{font-size:20px;overflow-wrap:anywhere}
+.ticket{min-width:0}
+.game-head h1{font-size:clamp(23px,3vw,33px)}
+#level-label{flex-shrink:0}
+.top{padding-top:max(18px,env(safe-area-inset-top));padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}
+body{padding-bottom:env(safe-area-inset-bottom)}
+.session-message a{color:inherit}
+@media(max-width:850px){.tickets{grid-template-columns:1fr}.ticket{min-height:0;display:grid;grid-template-columns:95px 1fr;gap:14px;align-items:center;padding:13px 16px}.ticket small{margin:0}.ticket-value{font-size:20px}.teacher{display:block}.teacher b{display:block;margin-bottom:5px}.listen strong{font-size:14px}.listen .letter{font-size:29px}}
+@media(max-width:680px){.nav{display:flex;flex-direction:row;overflow-x:auto;padding-bottom:5px}.nav button{flex:0 0 115px;min-height:76px}.nav-title{font-size:12px;white-space:normal;text-align:center}.nav-number{font-size:11px}.game-head{align-items:flex-start}.game-head h1{font-size:26px}.game-head .eyebrow{font-size:9px}#level-label>span{display:none}select{max-width:118px;font-size:12px;padding:10px}.listen-grid{grid-template-columns:1fr}.listen{min-height:82px}.ticket-value{font-size:19px}.music-guide{padding:16px}.stage-top{flex-wrap:wrap}.round{font-size:11px}.bottomline{flex-wrap:wrap}.session{margin-left:0}.top{justify-content:space-between}.brand strong{font-size:16px}.brand small{font-size:8px}.brandmark{display:none}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="brandmark" aria-hidden="true"><i></i><i></i><i></i></div><div><strong>Five-Minute Music</strong><small>GEORGE PIANO STUDIO · PLAYROOM</small></div></div><div class="session"><div class="session-clock"><small>Classroom playtime</small><span id="session-time">05:00</span></div><button id="session-toggle" class="primary tiny">Start timer</button><button id="session-reset" class="icon-button" aria-label="Reset five-minute timer" title="Reset five-minute timer">↺</button><button id="help" class="icon-button" aria-label="How to play and sound help">?</button></div></header>
+<div id="session-message" class="session-message" role="status"></div>
+<div class="layout"><aside class="sidebar"><p class="eyebrow">Pick a little adventure</p><nav class="nav" aria-label="Choose a game">
+<button data-game="detective"><span class="nav-number">01</span><span><span class="nav-title">Music Detective</span><small>Listen for the change</small></span></button>
+<button data-game="rhythm"><span class="nav-number">02</span><span><span class="nav-title">Rhythm Quest</span><small>Clap through three levels</small></span></button>
+<button data-game="compose"><span class="nav-number">03</span><span><span class="nav-title">Composer Dice</span><small>Draw a musical idea</small></span></button>
+<button data-game="spy"><span class="nav-number">04</span><span><span class="nav-title">Beat Detective</span><small>Find and repair a bar</small></span></button>
+<button data-game="movie"><span class="nav-number">05</span><span><span class="nav-title">Film Composer</span><small>Turn stories into sound</small></span></button>
+</nav><div class="aside-note"><strong>Make music together.</strong>Listen, clap, and play.<br>One iPad. Everyone gets a turn.<br><br>Switching games starts a new round.<br>The class timer keeps going.</div></aside>
+<main class="content"><div class="game-head"><div><p class="eyebrow" id="game-kicker">01 / LISTEN CLOSELY</p><h1>Music Detective</h1></div><label id="level-label"><span class="tiny muted">Level </span><select id="level" aria-label="Difficulty"><option value="easy">Starter</option><option value="challenge">Challenge</option></select></label></div><section id="stage" class="stage" aria-label="Game area"></section><div class="teacher"><b>Teacher tip</b><span id="teacher-tip"></span></div><footer class="bottomline"><span>Small games. Big musical imaginations.</span><span>No login · No microphone</span></footer></main></div>
+<dialog id="help-dialog"><h2>Ready to make music?</h2><p>Choose one game for the end of a lesson. Start the class timer when you are ready; it gives a quiet reminder rather than interrupting a performance.</p><ul><li><b>Music Detective: </b>Listen to A and B. Find a change in pitch, rhythm or dynamics. Replay as needed, or ask your teacher to demonstrate on the piano.</li><li><b>Rhythm Quest: </b>Listen, then clap or play. Your teacher taps Success to award a hit. This game does not recognise your playing automatically.</li><li><b>Composer Dice: </b>Draw a character, mood and musical material. Take 20 seconds to prepare and 30 seconds to play.</li><li><b>Beat Detective: </b>One of four bars is missing beats. Find it, repair it, and clap the corrected bar.</li><li><b>Film Composer: </b>Read a scene card, prepare for 20 seconds, then improvise for 20 seconds. Talk about your musical choices. These are story cards, not videos.</li></ul><p class="muted">The sound is synthesised, not a piano recording. Tap Play to enable audio. Check media volume and Silent Mode if needed. Switching games stops audio and starts a fresh round.</p><h3>Play on iPad</h3><p>Open the game address in Safari. Tap Share, then Add to Home Screen for a larger, app-like view. Start sound with a tap. On a local Wi-Fi address, the host computer must stay on; offline installation requires an HTTPS address.</p><p id="offline-status" class="muted"></p><form method="dialog"><button class="primary">Let’s play</button></form></dialog>
+<script>
+(function (root) {
+'use strict';
+// Hand-authored teaching content. Compatibility lists are intentional, not random tags.
+const moods = [
+  {id:'calm', name:'Calm', pedagogy:'Sustain an even pulse and shape a quiet ending without speeding up.', hint:'Use a comfortable slow pulse, gentle connected notes, and an ending that grows softer.', tips:['Choose two or three notes from your material and return often to one home note.', 'Play one note per beat, allowing longer notes at phrase endings.', 'Keep your shoulders loose and let the last sound fade.']},
+  {id:'curious', name:'Curious', pedagogy:'Use question-and-answer phrasing with small, audible changes.', hint:'Try a short question, pause to listen, then answer by changing its last note or length.', tips:['Use a small pitch pool from your material; explore one note at a time.', 'Keep the pulse comfortable and the first question fairly soft.', 'Make the answer different in just one way so a listener can notice.']},
+  {id:'playful', name:'Playful', pedagogy:'Develop a recognizable motif through a controlled rhythmic surprise.', hint:'Use light, separated notes and repeat a tiny rhythm with one unexpected pause.', tips:['Choose two nearby notes from your material and alternate them.', 'Keep a bouncy but manageable pulse; fast is not required.', 'Leave a one-beat gap before the last note as a musical wink.']},
+  {id:'determined', name:'Determined', pedagogy:'Maintain a steady pulse while shaping intensity safely.', hint:'Repeat a clear walking rhythm, keep it steady, and make the final phrase a little firmer.', tips:['Start with two or three comfortable notes from your material.', 'Count four even beats and place a gentle emphasis on the first.', 'Use a supported touch, not a strike; determination can be quiet.']},
+  {id:'sleepy', name:'Sleepy', pedagogy:'Control long note values and release with a relaxed hand.', hint:'Play softly at an unhurried pulse, join nearby notes, and let the phrases get shorter.', tips:['Choose two nearby notes from your material and repeat one as a resting place.', 'Hold sounds for two beats rather than adding many notes.', 'Leave a quiet pause after each phrase, then finish with a long soft note.']},
+  {id:'dreamy', name:'Daydreaming / Dreamy', pedagogy:'Explore legato, space, and register with a deliberately small pitch pool.', hint:'Use soft legato, an unhurried pulse, and the middle-to-upper register; pause between little drifting phrases.', tips:['Use a simple pitch pool: two or three nearby notes allowed by your material, such as C-D-E when available.', 'Join neighboring notes with relaxed fingers and hold some for two beats.', 'Leave a one- or two-beat pause, then repeat your idea a little more softly.', 'Stay in a comfortable middle-to-upper area; no big leaps are needed.']},
+  {id:'mysterious', name:'Mysterious', pedagogy:'Create expectation through space and an intentionally unresolved ending.', hint:'Play quiet, gently connected notes with listening pauses; finish somewhere other than your opening note.', tips:['Choose a small pitch pool from your material and repeat a short pattern.', 'Leave two beats of silence before the answer.', 'Change one note or one duration in the answer; avoid making every sound a surprise.']},
+  {id:'nervous', name:'Nervous', pedagogy:'Contrast short repetitions and silence while retaining a countable pulse.', hint:'Repeat a soft short note, pause as if checking the way, then try the same idea again.', tips:['Use two notes from your material so the rhythm carries the feeling.', 'Keep your hands relaxed even when the character feels worried.', 'Count silently through each pause; end with one longer settling note.']},
+  {id:'joyful', name:'Joyful', pedagogy:'Communicate energy through articulation and rhythm rather than volume alone.', hint:'Make a light, bouncy two-note idea and repeat it with a cheerful rhythmic change.', tips:['Use nearby notes from your material; a bright touch need not be loud.', 'Try two short notes followed by one longer note at a comfortable pulse.', 'Give the last note a clear release, like finishing a friendly wave.']},
+  {id:'sad', name:'Sad', pedagogy:'Shape expressive connected phrases without assigning emotion to a scale.', hint:'Use soft, connected notes, a spacious pulse, and a phrase that settles gently at its end.', tips:['Choose two or three notes from your material and let one be a resting point.', 'Make one phrase slightly quieter than the one before it.', 'Hold the final note and listen; your timing and touch can tell the story in any pitch pool.']},
+  {id:'gentle', name:'Gentle', pedagogy:'Maintain a consistent quiet touch through a connected phrase.', hint:'Play a small connected phrase as if reassuring a friend, then answer it even more softly.', tips:['Use only a few nearby pitches from your material.', 'Keep a comfortable even pulse with no sudden accents.', 'Relax after each phrase and let a short silence separate the two voices.']},
+  {id:'proud', name:'Proud', pedagogy:'Project a clear rhythmic identity without excessive force.', hint:'Use a poised walking pulse, clear separated notes, and a slightly emphasized first beat.', tips:['Repeat a two-note signal from your material so it sounds confident.', 'Hold the last note for two beats instead of rushing onward.', 'Use a firm but comfortable touch; a quiet character can also feel proud.']},
+  {id:'surprised', name:'Surprised', pedagogy:'Plan a single contrast so the surprise has an audible context.', hint:'Repeat a light, short pattern twice, leave a gap, then change its final length or loudness.', tips:['Choose two or three notes from your material for the familiar pattern.', 'Make just one safe contrast, not an uncontrolled loud bang.', 'Leave a beat of silence after the surprise so listeners can react.']},
+  {id:'restless', name:'Restless', pedagogy:'Use active subdivisions without losing a stable underlying beat.', hint:'Let two nearby notes trade quick, light turns, then interrupt the motion with a counted rest.', tips:['Choose a two-note pitch pool from your material and use a manageable pulse.', 'Try two short notes within one beat, followed by a longer note.', 'Keep wrists free and finish with one still, held sound.']},
+  {id:'lonely', name:'Lonely', pedagogy:'Explore phrase spacing and the expressive role of a returning motif.', hint:'Play a soft connected call, leave space for an answer, then repeat the call more quietly.', tips:['Use a small pitch pool from your material and keep the call recognizable.', 'Hold one note for two beats and leave two beats of silence.', 'End with a quiet return to your first note, as if waiting rather than giving up.']},
+  {id:'hopeful', name:'Hopeful', pedagogy:'Shape a gradual phrase change using dynamics and duration.', hint:'Begin with a soft connected idea; repeat it with a little more presence and a longer final note.', tips:['Choose two or three allowed notes; hope does not require a particular scale.', 'Keep the pulse steady as the sound grows only slightly.', 'Let the ending feel open by holding it gently and listening before releasing.']}
+];
+const allMoods = moods.map(m => m.id);
+const characters = [
+  ['garden-cat','A garden cat','curious playful calm sleepy dreamy gentle surprised restless','Give the cat a tiny recurring call; use the mood to decide its touch and pacing.'],
+  ['repair-robot','A repair robot','curious determined nervous proud surprised restless hopeful playful','Build a repeated signal, then make one controlled change as the robot learns.'],
+  ['young-dinosaur','A young dinosaur','playful curious joyful nervous sleepy surprised proud gentle','Give a large creature a small playable motif instead of equating size with loudness.'],
+  ['astronaut','A trainee astronaut','curious determined dreamy mysterious nervous proud lonely hopeful','Use a counted pause between phrases to suggest listening in a new place.'],
+  ['paper-boat','A paper boat','calm dreamy gentle lonely hopeful nervous curious sad','Repeat a short floating phrase; vary timing and touch instead of adding difficult leaps.'],
+  ['lighthouse-keeper','A lighthouse keeper','calm determined gentle lonely hopeful mysterious proud sad','Return to a recognizable musical signal so listeners can hear a guiding presence.'],
+  ['fox-messenger','A fox messenger','curious playful determined nervous proud surprised restless hopeful','Create a compact message and repeat it clearly before changing its ending.'],
+  ['penguin','A young penguin','playful joyful curious nervous proud gentle surprised sleepy','Use a short repeated rhythm to suggest movement while keeping an even underlying beat.'],
+  ['seedling','A seedling','calm gentle hopeful dreamy curious lonely sad determined','Let one small musical idea develop gradually through a change in length or touch.'],
+  ['clockmaker','A clockmaker','calm curious determined proud restless surprised mysterious gentle','Make a steady pattern audible, then vary one event without losing the silent count.'],
+  ['kite','A homemade kite','joyful playful dreamy hopeful nervous restless surprised lonely','Shape one compact phrase as a journey; use space rather than demanding large stretches.'],
+  ['library-mouse','A library mouse','curious calm gentle sleepy mysterious nervous dreamy playful','Practice quiet control by letting a small musical question remain clear at a soft volume.'],
+  ['mountain-goat','A mountain goat','determined proud curious nervous playful hopeful restless calm','Repeat a stable idea, then change one note or duration as the character finds a route.'],
+  ['cloud-painter','A cloud painter','dreamy calm gentle curious joyful sad lonely hopeful','Give a repeated phrase a new shade with touch or timing rather than a fixed harmonic label.'],
+  ['night-owl','A night owl','calm mysterious curious sleepy lonely gentle surprised dreamy','Use calls and listening gaps to make phrase boundaries easy to hear.'],
+  ['bicycle-courier','A bicycle courier','determined joyful nervous restless proud surprised curious hopeful','Keep a comfortable walking pulse even when the imagined journey feels busy.'],
+  ['toy-dragon','A toy dragon','playful proud gentle surprised nervous sleepy joyful sad','Contrast a familiar motif with one changed ending; a dragon need not sound fierce.'],
+  ['deep-sea-diver','A deep-sea diver','curious calm mysterious dreamy nervous determined lonely hopeful','Let a small phrase emerge from silence and return with a carefully chosen difference.'],
+  ['baker','An early-morning baker','calm gentle determined joyful proud sleepy restless surprised','Turn a simple repeated action into a countable rhythm with a clear phrase ending.'],
+  ['lost-mitten','A lost mitten','lonely sad hopeful gentle nervous curious dreamy surprised','Use a returning call to make a quiet object feel expressive without complex technique.'],
+  ['snow-globe-dancer','A snow-globe dancer','dreamy gentle calm joyful lonely sad sleepy mysterious','Shape a short connected or separated phrase as the selected mood suggests, then let it settle.'],
+  ['station-dog','A station dog','hopeful joyful lonely sad restless curious proud gentle','Repeat a recognizable greeting and change its timing to show the selected feeling.'],
+  ['pocket-inventor','A pocket inventor','curious playful determined surprised nervous restless proud mysterious','Experiment with one musical variable at a time so each invention has a clear identity.'],
+  ['migrating-bird','A migrating bird','hopeful determined lonely sad calm dreamy joyful gentle','Make a brief call travel through repetition and silence while keeping notes easy to reach.']
+].map(([id,name,moodList,pedagogy]) => ({id,name,moods:moodList.split(' '),pedagogy}));
+const materials = [
+  {id:'three-black-keys',name:'Three neighboring black keys',moods:allMoods,pedagogy:'Limit the pitch choices so attention can move to rhythm, touch, and phrase shape.',hint:'Choose one group of three black keys. Use any two or three of them; play one note at a time.'},
+  {id:'c-d-e',name:'Only C, D, and E',moods:allMoods,pedagogy:'Create contrast inside a familiar three-note hand position without adding complexity.',hint:'Find C, D, and E in a comfortable register. Use only these notes, one at a time.'},
+  {id:'two-notes',name:'Only two notes',moods:allMoods,pedagogy:'Show how duration, repetition, silence, and touch can vary a two-pitch melody.',hint:'Choose exactly two nearby keys as your pitch pool. Tell the story using only these two pitches; no extra notes are needed.'},
+  {id:'question-answer',name:'A question and an answer',moods:allMoods,pedagogy:'Hear a pair of related phrases and deliberately vary only the response.',hint:'Choose two or three neighboring keys. Play a short question, leave a gap, then answer with the same notes in a changed rhythm.'},
+  {id:'repeat-change',name:'Repeat, then change one thing',moods:allMoods,pedagogy:'Keep a motif recognizable while learning to control a single musical variable.',hint:'Use two or three nearby keys. Play your little idea twice, then change only its last duration or its touch.'},
+  {id:'listening-space',name:'A listening pause',moods:allMoods,pedagogy:'Treat silence as a counted musical event rather than a loss of pulse.',hint:'Choose two or three neighboring keys. Put a one- or two-beat silent pause between your phrases and keep counting inside.'},
+  {id:'long-short',name:'Long and short sounds',moods:allMoods,pedagogy:'Practice audible duration contrast while keeping pitch selection intentionally simple.',hint:'Use two or three neighboring keys. Mix one-beat notes with two-beat notes; let your mood choose the pace and touch.'},
+  {id:'quiet-story',name:'A quiet story',moods:allMoods,pedagogy:'Develop control of soft playing without confusing expressive energy with loudness.',hint:'Choose two or three nearby keys and stay between very soft and medium-soft. Use rhythm and pauses, not loudness, for contrast.'},
+  {id:'neighbor-steps',name:'Neighboring steps',moods:allMoods,pedagogy:'Make a playable melodic contour using adjacent pitches and repeated notes.',hint:'Choose two or three adjacent white keys. Move to a neighbor or repeat a note; keep every movement comfortably within reach.'},
+  {id:'light-detached',name:'Light detached notes',moods:['playful','joyful','curious','proud','surprised','restless','determined','nervous'],pedagogy:'Coordinate gentle key releases and a reliable pulse without tightening the hand.',hint:'Choose two or three nearby keys. Leave a tiny space after each note and release with a loose hand; detached does not mean loud.'},
+  {id:'connected-line',name:'A connected line',moods:['calm','sleepy','dreamy','mysterious','sad','gentle','lonely','hopeful','curious'],pedagogy:'Practice finger legato in a narrow range with breathing spaces between phrases.',hint:'Use two or three nearby keys. Connect notes within each phrase using your fingers, then release together for a breathing pause.'},
+  {id:'five-finger-pool',name:'A five-finger pitch pool',moods:allMoods,pedagogy:'Offer more pitch choices without requiring leaps, chords, or all five notes.',hint:'Place a relaxed hand near C-D-E-F-G. Choose just two or three of these notes for your idea; using all five is optional.'}
+];
+const scenes = [
+  ['leaf-bridge','The Leaf Bridge','🍃','nature','An ant carries a crumb to a stream. A fallen leaf makes a bridge, but it tilts halfway across. The ant waits for it to settle before taking the last careful step.','Use three nearby notes for steady little steps. Hold one note when the leaf tilts, leave a counted pause, then return to the walking rhythm more softly.','How did your held note and pause make the crossing feel different from the safe steps?'],
+  ['rain-barrel','The Rain Barrel Orchestra','🌧️','nature','Rain taps on an empty barrel, a leaf, and a puddle. Each surface answers differently. When the cloud passes, one late drop lands in the now-full barrel.','Choose three easy keys, one for each surface. Give each a different short rhythm, alternate them, then finish with a single soft note after a gap.','Could a listener recognize your three surfaces by rhythm even without watching your hands?'],
+  ['heron-patience','The Heron Waits','🪶','nature','A heron stands still beside the water while ripples pass its legs. It takes one quick step toward a silver flash, misses, and quietly returns to its watch.','Hold a gentle middle note for several beats. Add two quick neighboring notes for the step, then return to the same long note without getting louder.','What made the quick step noticeable even though the whole piece stayed quiet?'],
+  ['seed-in-crack','A Seed in the Pavement','🌱','nature','A seed rests in a crack while footsteps pass above. Rain reaches the gap overnight. By morning a tiny green shoot has pushed into a patch of sunlight.','Repeat one soft note with spaces. Add a neighboring note after the rain, then make the final two-note phrase slightly fuller and longer, not faster.','Which small musical change helped the listener notice that something had grown?'],
+  ['tidal-pool','The Pool Left Behind','🐚','nature','The tide retreats and leaves a little pool among the rocks. A shrimp explores its new boundary. Another wave returns, joining the small pool to the sea again.','Play a smooth three-note wave, then a smaller two-note pattern for the pool. Bring back the original three-note wave as the water reconnects.','How did the return of your opening phrase show the pool becoming part of the sea again?'],
+  ['firefly-reply','A Firefly Reply','✨','nature','One firefly flashes over the grass and waits. A second answers from behind a bush. Their flashes briefly overlap before they settle into taking turns.','Give each firefly a nearby high note. Alternate short calls and rests; use a quick pair for the overlap, then return to clearly spaced turns.','How did the spacing of your notes tell us when the fireflies were listening?'],
+  ['snow-slide','Snow on a Pine Branch','🌲','nature','Fresh snow weighs down a pine branch. A squirrel lands on the trunk, the branch shakes, and the snow slips off in a soft cloud. The branch springs back.','Start with a low, gently held note. Play three neighboring notes downward for falling snow, then return to the first note with a lighter, shorter touch.','What changed in your final note to suggest that the branch was no longer carrying the snow?'],
+  ['fog-bell','Across the Fog','🌫️','nature','Fog hides both sides of a pond. A bell sounds from the far bank, and a nearer bird answers. Slowly the mist thins until the two banks can see each other.','Use one soft held note for the distant bell and a short two-note reply for the bird. Repeat the exchange with slightly clearer, but still gentle, sounds.','How did you suggest distance without needing to play very high or very low notes?'],
+  ['shell-tenant','The Shell Inspector','🦀','nature','A hermit crab finds an empty shell, circles it, and tries the doorway. It backs out once, makes a second attempt, then settles inside while the tide murmurs nearby.','Circle through three nearby notes twice. Stop the first try with a short rest; make the second ending a longer, settled note followed by a quiet breath.','How did your two endings distinguish the unsuccessful try from the comfortable fit?'],
+  ['dandelion-flight','One Dandelion Seed','🌼','nature','A breeze lifts one seed from a dandelion. It drifts, catches briefly on a fence, then floats free and lands in a flowerpot on a balcony.','Use a gentle three-note phrase at an unhurried pulse. Repeat a single note for the fence, leave a gap, then finish the phrase with a soft held landing.','Where did you interrupt the drifting phrase, and how did you let it start moving again?'],
+  ['rope-message','The Rope Message','🪢','adventure','Two hikers cannot hear each other across a windy ledge. One sends three gentle tugs along their safety rope. The other answers with the same signal, and they move together.','Play a clear three-note rhythm, pause, then copy it exactly as an answer. End with the rhythm repeated at an even walking pace; keep the volume comfortable.','What made the copied signal sound like an understood message rather than a new idea?'],
+  ['map-turns','The Map Turns Over','🗺️','adventure','An explorer follows a map to a wall with no doorway. Turning the map upside down reveals that the drawn mountain is really a bridge. The explorer retraces the route.','Choose three notes and play them in one order for the first route. Pause at the wall, then play the same notes in reverse order at the same steady pace.','Could the listener hear that your second route used the same landmarks in reverse?'],
+  ['canoe-portage','Around the Fallen Tree','🛶','adventure','A canoe rounds a bend and finds a fallen tree across the river. The paddlers stop, carry the boat over a short bank, and launch into the current on the other side.','Begin with a smooth two-note rocking pattern. Stop for one beat, use four clear separate notes for carrying, then restore the original rocking motion.','How did the change of touch separate paddling from walking while the journey stayed connected?'],
+  ['cave-echo','The Echo Gives a Clue','🔦','adventure','A cave explorer taps twice at a fork. One tunnel returns a long echo; the other sounds close and dry. The explorer chooses the open tunnel and hears the tapping fade behind.','Make a two-note call, then a softer copy with longer gaps. Give the other tunnel a short clipped reply; finish by repeating the spacious echo more quietly.','Which reply suggested more space, and what did you change to create that impression?'],
+  ['balloon-sandbag','The Balloon Clears the Hill','🎈','adventure','A balloon drifts toward a grassy hill. The pilot releases one small sandbag and the basket begins to rise. After clearing the hill, everyone watches the ground slide past.','Repeat a calm two-note figure, then move it one nearby step higher after a pause. Keep the new phrase even and gentle rather than racing upward.','How did one change of register mark the moment the balloon cleared the hill?'],
+  ['lantern-relay','The Lantern Relay','🏮','adventure','A mountain path is lit by lanterns passed from one traveler to the next. At a bend one light disappears, then reappears farther along as the final traveler reaches shelter.','Pass a three-note idea between two comfortable areas of the keyboard, one hand at a time. Leave a silent gap at the bend, then finish with the idea softly held.','What helped the same musical idea sound as though it was being passed between travelers?'],
+  ['sand-tracks','Tracks That Split','👣','adventure','A scout follows footprints across a dune until the tracks divide. One path circles back to the same stone; the other reaches a small spring. The scout leaves a marker for friends.','Repeat a two-note walking idea. Let the first ending return to its opening note; let the second settle on its other note, then repeat that destination as a signal.','How did your two endings show a loop and a useful new destination?'],
+  ['bridge-planks','The Missing Plank','🌉','adventure','A walker tests an old footbridge and discovers one missing plank. They stop, measure a safe step around the gap, and tap the railing to warn the next person.','Use four slow counted beats for footsteps. Replace one footstep with silence, resume the steady beat, then play a separate two-note warning at the end.','Could the missing footstep be heard as part of the pulse rather than as an accidental stop?'],
+  ['beacon-repair','The Beacon Wakes','🧭','adventure','A coastal rescue team reaches a silent beacon before sunset. One person fixes a loose wire while the others wait. The light gives a hesitant flash, then a reliable signal across the water.','Start with a short note followed by a long pause. Try the signal once with a gap in its rhythm, then repeat it three times evenly and a little more clearly.','What made the final signal sound reliable compared with its first hesitant attempt?'],
+  ['summit-cloud','The Summit Inside a Cloud','⛰️','adventure','Climbers reach a summit but can see only cloud. They sit quietly instead of celebrating. A small opening reveals the valley for a moment, then closes while they begin the descent.','Play a measured three-note climb, then leave two quiet beats. Let one gentle high note mark the view, and reverse your climbing notes for the return.','How did your silence change the feeling of arriving at the summit?'],
+  ['toast-pop','Breakfast Countdown','🍞','everyday','A child sets two plates and waits for the toaster. The kitchen clock seems especially loud. The toast pops just as someone reaches for the jam, and breakfast begins.','Use a repeated soft note as the clock. After a counted pause, add a short neighboring note for the pop, then play an easy two-note breakfast tune.','How did you make the toast surprising without using an excessively loud sound?'],
+  ['bus-stop','The Bus Waits','🚌','everyday','A bus is ready to leave when the driver sees someone running with a dropped scarf. The doors stay open for one extra moment. The scarf is returned, and the bus rolls away.','Repeat a gentle traveling rhythm, suspend it with a held note for the waiting doors, then restart the same rhythm at its original comfortable speed.','How did your held note show a deliberate wait rather than the end of the journey?'],
+  ['library-book','The Book with a Note','📚','everyday','A reader opens a library book and a handwritten recipe falls out. They read the curious note, tuck it safely back into the cover, and continue the story on the next page.','Make a soft two-note reading pattern. Interrupt it with a different rhythm on the same notes, pause, then return exactly to the reading pattern.','What helped listeners recognize the return to reading after the unexpected discovery?'],
+  ['washing-line','The Escaping Sock','🧦','everyday','Wind lifts one sock from a washing line. It catches on a chair just beyond reach. A child fetches a step stool, retrieves the sock, and pins it securely beside its partner.','Use a light three-note upward figure, repeat its last note for the snag, then answer with the notes coming down. End with two matching, steady notes.','How did the two matching notes at the end suggest that the socks belonged together again?'],
+  ['elevator-friend','A Familiar Face in the Lift','🛗','everyday','A tired neighbor rides up in a lift, stopping at several floors. At the final stop an old friend steps in. A quiet greeting changes the mood of the rest of the ride.','Use one gentle note and a rest for each floor. Add a friendly two-note response at the meeting, then keep the same pace with a slightly warmer, fuller touch.','Which musical detail changed the mood even though the lift kept moving at the same pace?'],
+  ['pencil-roll','The Pencil on the Desk','✏️','everyday','During a quiet drawing session a pencil begins to roll across a sloping desk. A hand stops it just before the edge. The artist returns it to the picture and draws one final line.','Play three nearby notes with gradually shorter gaps. Stop before a fourth note, leave a beat of silence, then finish with a slow connected two-note line.','Did your missing fourth note make the catch clear, and how did the drawing sound afterward?'],
+  ['market-change','Counting at the Market','🧺','everyday','A shopper counts coins for a basket of apples but finds one coin missing. The seller removes a small apple, then the shopper discovers the coin in a folded pocket and they both smile.','Play a four-beat counting pattern, repeat it with one silent beat, then restore the missing note in a third version. Finish with a short gentle answer.','How did restoring one note change the meaning of the repeated counting pattern?'],
+  ['practice-knock','A Knock During Practice','🚪','everyday','A child practices a little tune when a friend knocks on the door using the same rhythm. The child answers from the piano. Their two versions become a brief conversation before the door opens.','Choose a three-note tune and repeat its rhythm on one key as the knock. Alternate tune and knock, keeping clear spaces between the two musical voices.','What stayed the same between the tune and the knock, and what made their voices different?'],
+  ['plant-watering','The Thirsty Windowsill','🪴','everyday','Someone waters the windowsill plants in order, then notices one small pot hidden behind a curtain. They return with the last few drops and move the pot into the light.','Give three pots one soft note each with an even beat. Pause, return to the quietest note for the hidden pot, then hold it a little longer as it reaches the light.','How did you draw attention to the small hidden pot without making it the loudest sound?'],
+  ['door-seasons','The Door with Four Seasons','🚪','fantasy','A gardener opens a tiny door and finds spring on the other side. Each new knock changes the season. After a snowy fourth visit, the gardener closes the door and hears a bird from the beginning.','Use the same three-note phrase four times: light, fuller, slower, then very soft. Keep the notes recognizable and finish with the opening light version as a short echo.','How did different touches let one melody suggest several seasons?'],
+  ['shadow-late','The Shadow That Arrived Late','🌒','fantasy','A child discovers that their shadow copies every movement one step late. They try a slow dance so the shadow can catch up. For one quiet moment they stop together.','Play a short two-note gesture, then repeat it more softly after one beat. Keep this delay through two turns and finish with one shared long note.','How did you make the delayed copy sound related to the first gesture?'],
+  ['bottle-wind','A Breeze in a Bottle','🫙','fantasy','A traveler uncorks a bottle containing a tiny breeze. It circles a room, lifts a paper crown, and refuses to return until the traveler whistles its favorite little tune.','Use a gentle three-note circling pattern, then a short clear two-note call. Let the circling pattern become quieter and shorter as the breeze returns to the bottle.','Which musical idea worked as the invitation, and how did the breeze seem to respond?'],
+  ['staircase-singing','The Staircase Listens','🪜','fantasy','A staircase in an empty tower grows one step whenever someone sings. A visitor sings too quickly and loses their place. They start again slowly, reaching a window full of stars.','Choose three neighboring notes. Play a brief uneven attempt, pause, then climb through the same notes slowly and evenly, ending with a soft held sound.','Why did your second climb sound more secure even though it used the same notes?'],
+  ['moon-tailor','The Moon Tailor','🧵','fantasy','A tailor mends a tear in the moon with silver thread. Every small stitch restores a patch of light. The last stitch is tied, and the loose thread becomes a falling star.','Repeat a quiet pair of nearby notes for the stitches. Hold the final stitch, then play a gentle three-note descending figure for the thread drifting away.','How did the change from repeated pairs to a flowing line show the work was finished?'],
+  ['dragon-tea','Tea for a Small Dragon','🐉','fantasy','A small dragon tries to warm a teapot but keeps making it whistle too soon. A patient friend shows it one tiny breath at a time. At last the tea is just warm enough to share.','Start with a short, slightly stronger note followed by a pause. Try again more softly and for longer, then end with a calm two-note exchange between friends.','Which change made the second dragon breath sound more controlled than the first?'],
+  ['mirror-garden','The Mirror Garden','🪞','fantasy','In a garden of mirrors, flowers open only when their reflections close. A visitor notices the pattern and takes turns shading two blossoms until both release glowing seeds.','Use two neighboring keys as the flowers. Alternate a held note and a short note, exchange their lengths, then finish with two light separate notes for the seeds.','How did exchanging long and short notes suggest the flowers taking turns?'],
+  ['pocket-ocean','The Ocean in a Pocket','🌊','fantasy','A child finds a coat pocket holding a miniature ocean. A paper ship inside is waiting for a tide. The child rocks the coat gently, sends the ship home, and buttons the pocket shut.','Rock between two comfortable notes with a smooth touch. Make the rocking slightly fuller in the middle, then shorten it and leave a final silent beat for the button.','What made your ending feel like closing a small world rather than stopping in the middle?'],
+  ['sleeping-statue','The Statue Hears Its Name','🗿','fantasy','A courtyard statue wakes only when a forgotten name is spoken. A visitor tries two guesses with no response. The third name makes the statue bow and offer a stone flower.','Play two short calls with empty answers. Make the third call a little longer, then add a gentle lower reply and a single light note for the offered flower.','How did adding an answer on the third try change the meaning of the silence before it?'],
+  ['dream-post','The Dream Post Office','💌','fantasy','At a nighttime post office, dreams arrive as folded paper birds. One bird has no address. The postmaster listens to its little call and sends it toward the window where the same call answers.','Give the bird a soft two-note call in the middle-to-upper register. Try it twice with pauses, then answer it gently and end with the call growing quieter.','How did the matching answer tell us that the dream had found the right destination?'],
+  ['airlock-garden','The Garden Airlock','🚀','science-fiction','A space gardener carries a seedling through two airlock doors. The first door closes, the pressure indicator blinks, and the second opens onto a greenhouse overlooking a distant planet.','Use a low short note for each door, separated by three even soft taps. After the second door, play a gentle connected three-note phrase for the greenhouse.','How did the contrast between taps and a connected phrase distinguish machinery from the garden?'],
+  ['rover-wheel','The Rover Learns to Turn','🤖','science-fiction','A rover on a dusty moon keeps circling because one wheel is stuck. Its operator sends a new instruction. The rover pauses, tries a smaller turn, and finally follows a straight trail.','Loop a three-note figure twice without changing the ending. Pause for the command, then repeat a simple two-note walking rhythm evenly to show the straight route.','What made the new pattern sound purposeful instead of going around in circles?'],
+  ['delayed-message','The Late Hello','📡','science-fiction','Two friends on different planets exchange greetings with a long signal delay. One almost speaks again before the reply arrives. They learn to leave enough space and finally take turns.','Play a clear two-note hello, count four quiet beats, then answer it. Let one impatient note interrupt an early gap, but keep the final exchange patiently spaced.','How did you help the audience hear waiting as an important part of the conversation?'],
+  ['gravity-switch','The Floating Lunchbox','🛰️','science-fiction','A station switches off artificial gravity for a safety check. A lunchbox rises, its lid opens, and a sandwich drifts past. When gravity returns, a crew member catches everything on a tray.','Begin with two steady middle notes. Play a soft nearby rising phrase with roomy pauses, then return to the steady notes and finish with one clear, gentle catch.','Which change in spacing made the middle of your piece feel less tied to the ground?'],
+  ['repair-swarm','The Tiny Repair Crew','🔧','science-fiction','Small repair robots inspect a cracked solar panel. Each sends one beep when its section is ready. One robot takes longer, then gives the final beep and the panel begins to glow.','Give three robots three nearby keys. Play two short reports and leave an extra gap before the third; then join the same notes into one smooth, even phrase.','How did the longer gap make the final report matter without changing its pitch?'],
+  ['comet-camera','A Camera Meets a Comet','☄️','science-fiction','An automatic camera waits for a comet that crosses its view only once. It makes a tiny adjustment, captures the bright tail, and sends a compact picture signal back home.','Hold a quiet waiting note, add a short neighboring adjustment, then play three connected notes for the crossing. End with a crisp two-note transmission, not a loud crash.','How did your final transmission differ from the flowing comet passage?'],
+  ['translation-box','The Translator Tries Again','👽','science-fiction','An alien visitor makes a greeting that a translation box mistakes for a doorbell. The visitor repeats it more slowly. This time the box answers with the same friendly rhythm.','Invent a three-note greeting. Answer first with two identical short notes, then repeat the greeting slowly and give it an accurate rhythmic echo.','What told the listener that the second translation had understood the greeting?'],
+  ['satellite-eclipse','Solar Panels in Shadow','🌑','science-fiction','A satellite enters the shadow of a planet and turns off its spare instruments. One tracking signal continues in the dark. Sunlight returns, and the quiet instruments rejoin one at a time.','Start with three nearby notes in a repeating pattern. Reduce the pattern to one soft steady note, then bring the other notes back gradually at the same pulse.','How did keeping one note steady connect the bright and dark parts of the journey?'],
+  ['hologram-rain','The Weather Room','🌦️','science-fiction','A weather simulator projects gentle rain for a school visit. One sensor mistakes clapping for thunder and adds a storm. A student lowers the dial until the room returns to a quiet drizzle.','Use soft scattered taps, then repeat them a little more closely with a fuller touch. Gradually restore the original spacing and softness; keep every sound comfortable.','Did you change spacing, volume, or both to show the dial bringing the storm under control?'],
+  ['archive-sound','The Last Sound in the Archive','💾','science-fiction','A researcher searches a sound archive for a bird no one on the station has heard. Several electronic clicks play first. Then a clear call appears, and the researcher repeats it carefully for a child.','Play three short notes separated by irregular gaps for the search. Introduce a gentle two-note bird call, pause to listen, then copy its rhythm and touch exactly.','How did exact repetition help the bird call sound worth remembering?'],
+  ['squeaky-shoes','The Very Quiet Entrance','👟','comedy','A performer tries to enter a silent room unnoticed, but one shoe squeaks at every second step. They take the shoe off with relief, only to discover that the other shoe squeaks too.','Alternate a low soft step and a higher short squeak. Leave a hopeful pause when the shoe comes off, then repeat the squeak once from a nearby key.','Why was one final squeak after the pause funnier than adding squeaks all the way through?'],
+  ['hat-stack','The Hat Demonstration','🎩','comedy','A shopkeeper demonstrates three hats by balancing them on one head. The top hat slowly slides over the eyes. After a frozen moment, the shopkeeper bows as if this were the plan.','Play three measured rising notes for stacking. Hold the top note as it slips, pause, then give a neat two-note downward bow with a confident gentle touch.','How did your tidy ending make the accident sound like a deliberate performance?'],
+  ['robot-dance','The Robot Misses the Ending','🕺','comedy','A dance robot learns a short routine and performs it proudly. Everyone stops at the final pose, but the robot repeats one extra step. It notices, freezes, and gives a tiny apologetic wave.','Repeat a clear four-beat idea twice. After the apparent ending, add one stray short note, a silent beat, and a soft two-note wave.','Where did you make the false ending clear enough for the extra step to be a surprise?'],
+  ['picnic-lid','The Stubborn Picnic Lid','🥪','comedy','Two friends take turns trying to open a picnic jar. Each attempt is more elaborate than the last. A third friend quietly loosens the lid with one small twist and passes the sandwiches.','Play the same two-note effort twice, making the second rhythm busier but not louder. Pause, then answer with a single soft short note and a relaxed closing phrase.','How did the simplest sound become the successful solution after the busy attempts?'],
+  ['duck-conductor','The Duck Conducts','🦆','comedy','A duck waddles in front of an outdoor band and flaps its wings. The musicians copy every movement as if it were the conductor. The duck scratches its head, and the entire band stops.','Use a jaunty two-note rhythm as the wing signal and copy it as the band. Repeat once, then cut off cleanly with a counted silence for the puzzled scratch.','How did the exact copying set up the final stop as the punchline?'],
+  ['sneeze-photo','The Group Photograph','📷','comedy','A family lines up for a photograph and holds a careful smile. Just before the shutter clicks, someone feels a sneeze coming. It disappears, everyone relaxes, and then the smallest person sneezes.','Hold a quiet note for the pose, add two hesitant short notes for the almost-sneeze, then pause. Finish with one light unexpected note in a different nearby register.','How did your pause move attention away from the first almost-sneeze before the real surprise?'],
+  ['cake-wheel','The Cake on Wheels','🎂','comedy','A birthday cake rides slowly on a serving cart. One wheel squeaks in a lopsided rhythm, making the candles wobble. The cart stops safely, but the server keeps humming the squeaky rhythm.','Repeat a gentle long-short-short pattern on two notes. End the movement with a held note, then quietly repeat just the rhythm on one key as the humming memory.','How could listeners recognize the wheel rhythm after the cart itself had stopped?'],
+  ['parrot-password','The Parrot Knows the Password','🦜','comedy','A guard whispers a secret password to a visitor. A nearby parrot repeats it clearly to everyone in the courtyard. The guard tries a new password, and the parrot copies that one too.','Play a soft two-note whisper followed by the same rhythm a little clearer and higher. Change one note in the second whisper and copy that change in the answer.','How did the accurate second copy show that changing the password had not solved the problem?'],
+  ['invisible-ball','The Invisible Ball Game','⚽','comedy','Two mimes toss an invisible ball back and forth. One suddenly pretends it is much heavier. The other catches the unexpected weight, slowly puts it down, and tiptoes away from the game.','Alternate two light short calls. Make the next answer a gentle low held note for the weight, leave a gap, then finish with three very soft separated steps.','Which contrast made an object we cannot see suddenly seem heavy?'],
+  ['umbrella-indoors','An Umbrella at Dinner','☂️','comedy','A guest forgets to close an umbrella before entering a dinner room. They carefully turn sideways through a doorway, sit down, and only then notice the tiny drip landing in an empty cup.','Play a dignified slow two-note walk, interrupt it with an awkward repeated note for the turn, then end with three widely spaced soft high drops.','How did the tiny repeated drops change the feeling of the guest\'s serious entrance?'],
+  ['station-reunion','The Platform Greeting','🚉','everyday','A child scans the faces leaving a train, raising a hand twice to the wrong person. At last a grandparent appears carrying a bright umbrella, and the unfinished wave becomes a hug.','Play the same two-note greeting twice with short, unfinished endings. On the third try, add a longer final note and let the phrase settle gently.','What did the longer third ending communicate that the first two greetings did not?']
+].map(([id,title,icon,category,scene,hint,question]) => ({id,title,icon,category,scene,hint,question}));
+const catalog = {characters,moods,materials,scenes};
+function freeze(value) {
+  if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+    Object.values(value).forEach(freeze);
+    Object.freeze(value);
+  }
+  return value;
+}
+freeze(catalog);
+if (typeof module !== 'undefined' && module.exports) module.exports = catalog;
+else root.PianoContent = catalog;
+})(typeof window === 'undefined' ? globalThis : window);
+
+</script>
+<script>
+(function (root) {
+'use strict';
+const pick = values => values[Math.floor(Math.random() * values.length)];
+const cloneNotes = notes => notes.map(note => ({...note}));
+function detective(level = 'easy') {
+  const a = Array.from({length: level === 'easy' ? 3 : 5}, () => ({pitch: pick([60, 62, 64, 65, 67]), beats: 1, volume: 0.28}));
+  const b = cloneNotes(a);
+  const answer = pick(['pitch', 'rhythm', 'expression']);
+  const index = Math.floor(Math.random() * a.length);
+  let change;
+  if (answer === 'pitch') {
+    b[index].pitch += pick([-2, 2]);
+    change = `moves ${b[index].pitch > a[index].pitch ? 'higher' : 'lower'} in pitch; its length and volume stay the same`;
+  } else if (answer === 'rhythm') {
+    b[index].beats = level === 'easy' ? 2 : 0.5;
+    change = `changes from 1 beat to ${b[index].beats === 2 ? '2 beats' : 'half a beat'}; its pitch and volume stay the same`;
+  } else {
+    b[index].volume = 0.08;
+    change = 'becomes softer; its pitch and length stay the same';
+  }
+  return {a, b, answer, index, explanation: `Note ${index + 1} ${change}.`};
+}
+// Signed durations: a negative value means a rest, never a negative beat count.
+const patterns = {
+  easy: [
+    [[1,1,1,1],[2,1,1],[1,2,1],[1,1,2],[2,2],[4],[3,1],[1,3]],
+    [[1,0.5,0.5,2],[0.5,0.5,1,2],[2,0.5,0.5,1],[1,2,0.5,0.5],[1,1,0.5,0.5,1],[0.5,0.5,2,1],[2,1,0.5,0.5],[0.5,0.5,1,1,1]],
+    [[-1,1,1,1],[1,-1,1,1],[1,1,-1,1],[1,1,1,-1],[-1,2,1],[2,-1,1],[1,-1,2],[1,2,-1],[-1,1,2],[2,1,-1]]
+  ],
+  advanced: [
+    [[0.5,0.5,1,1,1],[1,0.5,0.5,2],[2,0.5,0.5,1],[0.5,1,0.5,2],[1.5,0.5,1,1],[1,1.5,0.5,1],[0.5,0.5,0.5,0.5,2],[1,0.5,1,0.5,1]],
+    [[1.5,0.5,1.5,0.5],[0.5,1,0.5,1,1],[0.5,0.5,1,0.5,0.5,1],[1,0.5,1,1,0.5],[0.5,1.5,0.5,1.5],[0.5,0.5,0.5,1,1.5],[1.5,1,0.5,1],[0.5,1,1.5,1]],
+    [[-1,0.5,0.5,1,1],[0.5,0.5,-1,2],[1,-1,0.5,0.5,1],[1.5,0.5,-1,1],[0.5,-1,0.5,1,1],[1,0.5,0.5,1,-1],[-1,1.5,0.5,1],[0.5,1,-1,1.5]]
+  ]
+};
+function rhythm(stage = 0, level = 'easy') {
+  const index = Number.isFinite(Number(stage)) ? Math.min(2, Math.max(0, Math.floor(Number(stage)))) : 0;
+  return pick(patterns[level === 'easy' ? 'easy' : 'advanced'][index]).map(value => ({beats: Math.abs(value), rest: value < 0}));
+}
+function spy(level = 'easy') {
+  const bars = Array.from({length: 4}, () => rhythm(level === 'easy' ? 0 : 2, level));
+  const answer = Math.floor(Math.random() * 4);
+  const fixed = cloneNotes(bars[answer]);
+  const missing = bars[answer].pop();
+  return {bars, answer, fixed, explanation: `Bar ${answer + 1} has ${4 - missing.beats} beats, not 4. Restore the final ${missing.beats}-beat ${missing.rest ? 'rest' : 'note'} to make a complete four-beat bar.`};
+}
+const catalog = typeof module !== 'undefined' && module.exports ? require('./content.js') : root.PianoContent;
+if (!catalog) throw new Error('Load content.js before core.js.');
+const moodUses = new Map(catalog.moods.map(m => [m.id, 0]));
+const characterUses = new Map(catalog.characters.map(c => [c.id, 0]));
+const recentCompositions = [];
+const tripleKey = ids => `${ids.character}/${ids.mood}/${ids.material}`;
+const compatible = catalog.moods.map(mood => ({
+  mood,
+  characters: catalog.characters.filter(character => character.moods.includes(mood.id)),
+  materials: catalog.materials.filter(material => material.moods.includes(mood.id))
+}));
+function compose(last = null, level = 'easy') {
+  const blocked = new Set(recentCompositions);
+  if (last && last.ids) blocked.add(tripleKey(last.ids));
+  // Enumerate finite candidates instead of retrying the RNG until something changes.
+  const choices = [];
+  let bestMood = Infinity;
+  let bestCharacter = Infinity;
+  for (const group of compatible) {
+    const moodCount = moodUses.get(group.mood.id);
+    if (moodCount > bestMood) continue;
+    for (const character of group.characters) {
+      const characterCount = characterUses.get(character.id);
+      if (moodCount === bestMood && characterCount > bestCharacter) continue;
+      const materials = group.materials.filter(material => {
+        const ids = {character:character.id, mood:group.mood.id, material:material.id};
+        if (blocked.has(tripleKey(ids))) return false;
+        return !(last && !last.ids && last.character === character.name && last.mood === group.mood.name && last.material === material.name);
+      });
+      if (!materials.length) continue;
+      if (moodCount < bestMood || characterCount < bestCharacter) {
+        choices.length = 0;
+        bestMood = moodCount;
+        bestCharacter = characterCount;
+      }
+      choices.push({character, mood:group.mood, materials});
+    }
+  }
+  const {character, mood, materials} = pick(choices);
+  const material = pick(materials);
+  const ids = {character:character.id, mood:mood.id, material:material.id};
+  moodUses.set(mood.id, moodUses.get(mood.id) + 1);
+  characterUses.set(character.id, characterUses.get(character.id) + 1);
+  recentCompositions.push(tripleKey(ids));
+  if (recentCompositions.length > 24) recentCompositions.shift();
+  const tips = [material.hint, ...mood.tips];
+  if (level !== 'easy') tips.push('Optional challenge: repeat your idea in a second phrase and change only one musical detail while keeping the same pitch pool.');
+  return {character:character.name, mood:mood.name, material:material.name, hint:`${material.hint} ${mood.hint}`, moodHint:mood.hint, tips, ids};
+}
+const sceneById = new Map(catalog.scenes.map(scene => [scene.id, scene]));
+const movieStorageKey = 'piano-five-games:v2:movie-deck';
+function restoreMovieDeck() {
+  if (typeof window === 'undefined') return null;
+  try {
+    const saved = JSON.parse(root.localStorage.getItem(movieStorageKey));
+    const length = catalog.scenes.length;
+    if (!saved || saved.version !== 1 || !Array.isArray(saved.deck) || saved.deck.length !== length) return null;
+    if (new Set(saved.deck).size !== length || !saved.deck.every(id => sceneById.has(id))) return null;
+    if (!Number.isInteger(saved.position) || saved.position < 0 || saved.position > length) return null;
+    if (saved.lastId !== null && !sceneById.has(saved.lastId)) return null;
+    if (saved.position > 0 && saved.lastId !== saved.deck[saved.position - 1]) return null;
+    return {deck:saved.deck.slice(), position:saved.position, lastId:saved.lastId};
+  } catch (_) {
+    // Restricted origins, quota policies, invalid JSON, and disabled storage are harmless.
+    return null;
+  }
+}
+function saveMovieDeck() {
+  if (typeof window === 'undefined') return;
+  try { root.localStorage.setItem(movieStorageKey, JSON.stringify({version:1, ...movieState})); }
+  catch (_) { /* In-memory play remains fully functional when persistence is unavailable. */ }
+}
+let movieState = restoreMovieDeck() || {deck:[], position:0, lastId:null};
+function newMovieDeck(avoidId) {
+  const deck = catalog.scenes.map(scene => scene.id);
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  if (deck[0] === avoidId && deck.length > 1) [deck[0], deck[1]] = [deck[1], deck[0]];
+  return {deck, position:0, lastId:avoidId || null};
+}
+function movie(last = null, level = 'easy') {
+  const previous = movieState.lastId || (last && (last.id || catalog.scenes.find(scene => scene.title === last.title)?.id));
+  if (movieState.position >= movieState.deck.length) movieState = newMovieDeck(previous);
+  const id = movieState.deck[movieState.position++];
+  movieState.lastId = id;
+  saveMovieDeck();
+  const scene = sceneById.get(id);
+  const tips = [
+    'Choose a few comfortable keys before you start. One hand at a time is enough; follow this scene\'s specific note choices where given.',
+    'Plan the beginning, the change, and the ending. Leave room for silence within your 20-second performance.'
+  ];
+  if (level !== 'easy') tips.push('Optional challenge: make a returning musical idea recognizable by keeping its rhythm while changing one detail of touch or register.');
+  return {...scene, prepare:20, perform:20, tips};
+}
+const metadata = Object.freeze({version:'2.0.0', language:'en', movieStorageKey, counts:Object.freeze({
+  characters:catalog.characters.length,
+  moods:catalog.moods.length,
+  materials:catalog.materials.length,
+  scenes:catalog.scenes.length,
+  compatibleCombinations:compatible.reduce((sum, group) => sum + group.characters.length * group.materials.length, 0)
+})});
+const api = {detective, rhythm, spy, compose, movie, catalog, metadata};
+if (typeof module !== 'undefined' && module.exports) module.exports = api;
+else root.Piano = api;
+})(typeof window === 'undefined' ? globalThis : window);
+
+</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const titles={detective:['Music Detective','01 / LISTEN CLOSELY','Ask which note changed and how. For a final twist, let the student invent a change for you to identify.'],rhythm:['Rhythm Quest','02 / FEEL THE BEAT','You judge each performance. Model it together, then let students clap independently. One successful attempt clears a level; everyone wins together.'],compose:['Composer Dice','03 / MAKE SOMETHING NEW','There is no single correct answer. Accompany a solo student, or let each player add one phrase. The hints are suggestions, not rules about emotions.'],spy:['Beat Detective','04 / SPOT & REPAIR','Count, find, repair, then perform. Read the note values together if students are still learning notation.'],movie:['Film Composer','05 / SOUNDTRACK THE STORY','One student plays while the others listen. Ask about musical choices rather than scoring whether a composition is good or bad.']};
+let savedLevel='easy';try{savedLevel=localStorage.getItem('five-minute-level')||'easy'}catch(e){}if(!['easy','challenge'].includes(savedLevel))savedLevel='easy';$('#level').value=savedLevel;
+let state={},creative=null;
+const audio={ctx:null,nodes:[],token:0,timer:null};
+function stopAudio(){audio.token++;clearTimeout(audio.timer);for(const n of audio.nodes){try{n.stop()}catch(e){}}audio.nodes=[];const s=$('#audio-status');if(s)s.textContent='Playback stopped. Listen again whenever you like.'}
+async function playTracks(tracks,rhythm=false){
+ stopAudio();const token=audio.token;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('not supported');
+  audio.ctx=audio.ctx||new AC();await audio.ctx.resume();if(token!==audio.token)return;
+  const ctx=audio.ctx;let time=ctx.currentTime+.09;const bpm=Number($('#bpm')?.value||92);const beat=rhythm?60/bpm:.58;
+  const status=$('#audio-status');if(status)status.textContent=tracks.length===2?'Playing A, then B after a short pause…':rhythm?'Four count-in beats, then the rhythm…':'Playing…';
+  const tone=(pitch,start,duration,volume)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=rhythm?'sine':'triangle';osc.frequency.value=440*2**((pitch-69)/12);gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(volume,start+.012);gain.gain.exponentialRampToValueAtTime(.001,start+Math.max(.05,duration-.02));osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+duration);osc.onended=()=>{osc.disconnect();gain.disconnect()};audio.nodes.push(osc);};
+  if(rhythm){for(let i=0;i<4;i++){tone(i===0?84:79,time,.09,.13);time+=beat;}}
+  tracks.forEach((track,i)=>{for(const n of track){if(!n.rest)tone(n.pitch||72,time,Math.max(.08,n.beats*beat*.86),n.volume||.23);time+=n.beats*beat;}if(i<tracks.length-1)time+=.8;});
+  audio.timer=setTimeout(()=>{if(token===audio.token){const s=$('#audio-status');if(s)s.textContent='Finished. Listen again or choose your answer.';audio.nodes=[];}},(time-ctx.currentTime)*1000);
+ }catch(e){const s=$('#audio-status');if(s)s.textContent='Sound is unavailable. Try tapping Play again in Safari or Chrome, or ask your teacher to demonstrate.';}
+}
+function rhythmSVG(notes,labels=false){
+ const count=notes.length,step=350/Math.max(4,count);let marks='';
+ notes.forEach((n,i)=>{
+  const x=65+i*step,y=64;
+  if(n.rest){
+   marks+=`<path data-rest d="M ${x+5} 28 l -9 14 12 13 -10 12 q -13 8 -2 17 q -15 -3 -12 -15 l 9 -10 -10 -12 11 -16 Z" fill="currentColor"/>`;
+  }else{
+   const whole=n.beats===4,open=n.beats>=2,dotted=n.beats===3||n.beats===1.5;
+   marks+=`<ellipse data-note-head cx="${x}" cy="${y}" rx="${whole?11:9}" ry="6.4" transform="rotate(${whole?0:-22} ${x} ${y})" fill="${open?'none':'currentColor'}" stroke="currentColor" stroke-width="${whole?3:2.3}"/>`;
+   if(!whole)marks+=`<path data-stem d="M ${x+8} ${y-2} V 25" fill="none" stroke="currentColor" stroke-width="2.6"/>`;
+   if(dotted)marks+=`<circle data-dot cx="${x+20}" cy="${y}" r="3" fill="currentColor"/>`;
+   if(n.beats===.5)marks+=`<path data-flag d="M ${x+8} 25 C ${x+10} 37 ${x+30} 37 ${x+18} 55 C ${x+22} 41 ${x+9} 44 ${x+8} 35" fill="currentColor"/>`;
+  }
+  if(labels)marks+=`<text x="${x+4}" y="106" text-anchor="middle" font-size="14" fill="#526158">${n.rest?'rest ':''}${n.beats===.5?'½':n.beats===1.5?'1½':n.beats}</text>`;
+ });
+ const alt=notes.map(n=>`${n.rest?'rest':'note'} ${n.beats} ${n.beats===1?'beat':'beats'}`).join(', ');
+ return `<svg class="rhythm-line" viewBox="0 0 440 120" role="img" aria-label="${alt}"><path d="M 22 17 V 87 M 419 17 V 87" stroke="#9ca89c" stroke-width="2"/>${marks}</svg>`;
+}
+function audioControls(){return '<div class="audio-status" id="audio-status" role="status">Synthesised sound · Tap to play</div>'}
+function feedback(text,good=false){const el=$('#feedback');el.textContent=text;el.className='feedback '+(good?'good':'warn')}
+function footer(left,right=''){return `<div class="stage-footer"><span>${left}</span>${right}</div>`}
+function setStage(html){$('#stage').innerHTML=html;}
+function cancelCreative(){creative=null;}
+function openGame(game){stopAudio();cancelCreative();state={game,round:0,correct:0,solved:false,hits:0,level:$('#level').value};document.querySelectorAll('[data-game]').forEach(b=>b.setAttribute('aria-current',b.dataset.game===game?'page':'false'));$('h1').textContent=titles[game][0];$('#game-kicker').textContent=titles[game][1];$('#teacher-tip').textContent=titles[game][2];$('#level-label').hidden=false;if(game==='detective')newDetective();if(game==='rhythm')renderRhythm();if(game==='compose'){state.q=Piano.compose(null,state.level);renderCompose()}if(game==='spy')newSpy();if(game==='movie'){state.q=Piano.movie(null,state.level);renderMovie()}}
+function newDetective(){stopAudio();state.q=Piano.detective(state.level);state.solved=false;renderDetective()}
+function renderDetective(){
+ setStage(`<div class="stage-inner"><div class="stage-top"><span class="tag">Ready, detective?</span><span class="round">Clue ${state.round+1} / 3</span></div><h2>One melody. One little change.</h2><p class="lead">Listen to A, then B. One note has changed in just one way.</p><div class="listen-grid"><button class="listen" id="play-a"><span class="letter">A</span><span><strong>Original melody</strong><small>Listen and remember</small></span><span class="playmark">▶</span></button><button class="listen" id="play-b"><span class="letter">B</span><span><strong>Changed melody</strong><small>Spot the difference</small></span><span class="playmark">▶</span></button></div><div class="actions compact"><button class="primary tiny" id="play-pair">▶ Play A → B</button><button class="quiet tiny" id="stop-audio">Stop sound</button></div>${audioControls()}<div class="choices"><button data-answer="pitch"><span class="choice-symbol">↗</span>Pitch</button><button data-answer="rhythm"><span class="choice-symbol">♩</span>Rhythm</button><button data-answer="expression"><span class="choice-symbol">ƒ</span>Dynamics</button></div><div id="feedback" class="feedback" role="status"></div></div>${footer('Can you say which note changed?','<button id="reveal" class="quiet tiny">Reveal answer</button>')}`);
+ $('#play-a').onclick=()=>playTracks([state.q.a]);$('#play-b').onclick=()=>playTracks([state.q.b]);$('#play-pair').onclick=()=>playTracks([state.q.a,state.q.b]);$('#stop-audio').onclick=stopAudio;
+ document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{if(state.solved)return;if(b.dataset.answer===state.q.answer){state.correct++;solveDetective(true)}else feedback('Listen again. Think about higher or lower, longer or shorter, and louder or softer.')});$('#reveal').onclick=()=>solveDetective(false);
+}
+function solveDetective(correct){if(state.solved)return;state.solved=true;stopAudio();feedback((correct?'You found it! ':'Here is the change: ')+state.q.explanation,true);document.querySelectorAll('[data-answer]').forEach(b=>b.disabled=true);$('#reveal').outerHTML=`<button id="next-question" class="primary tiny">${state.round===2?'See your badge':'Next clue →'}</button>`;$('#next-question').onclick=()=>{state.round++;if(state.round===3)win('Mission complete!',`All three clues solved. You found ${state.correct} yourself. Now change one note and challenge your teacher.`,'detective');else newDetective()};if(state.round===2){const done=document.createElement('p');done.className='lead';done.textContent='Mission complete! Tap See your badge to celebrate.';$('#feedback').append(done)}}
+function monster(){return `<svg class="monster" viewBox="0 0 160 140" aria-label="Friendly rhythm monster" role="img"><path d="M 35 45 L 28 13 57 30 Q 80 20 106 31 L 137 13 128 49 Q 145 79 126 116 Q 102 137 47 122 Q 15 104 28 65 Z" fill="#d5e997" stroke="#294b3c" stroke-width="3"/><ellipse cx="60" cy="66" rx="15" ry="18" fill="#fffef9"/><ellipse cx="105" cy="66" rx="15" ry="18" fill="#fffef9"/><circle cx="63" cy="69" r="6" fill="#203b36"/><circle cx="102" cy="69" r="6" fill="#203b36"/><path d="M 65 96 Q 82 109 100 94" fill="none" stroke="#203b36" stroke-width="4" stroke-linecap="round"/><path d="M 47 122 l -6 10 M 111 123 l 7 9" stroke="#203b36" stroke-width="5" stroke-linecap="round"/></svg>`}
+function renderRhythm(){
+ if(state.hits>=3){win('Team win!','Three levels cleared! Turn away from the screen and clap the last rhythm once more.','rhythm');return}
+ state.pattern=Piano.rhythm(state.hits,state.level);
+ const tasks=['Level 1 · Copy and clap','Level 2 · Read and clap','Final level · Remember the rests'];
+ setStage(`<div class="monster-zone">${monster()}<div class="monster-info"><span class="eyebrow">TEAMWORK, NOT A RACE</span><h2>The Rhythm Monster</h2><div class="hearts" aria-label="Remaining ${3-state.hits} hits">${[0,1,2].map(i=>`<span class="heart ${i<state.hits?'empty':''}"></span>`).join('')}</div><span class="tiny muted">Three successful rhythms make a team win.</span></div></div><div class="stage-inner"><div class="stage-top"><span class="tag">${tasks[state.hits]}</span><span class="round">${state.hits+1} / 3</span></div><p class="lead">${state.hits===2?'Stay silent for each rest, but keep the beat going inside.':'Hear four count-in beats and the example. Then clap it together.'}</p><div class="rhythm-wrap">${rhythmSVG(state.pattern,true)}</div><div class="bpm"><label for="bpm">Tempo <b id="bpm-value">80</b></label><input id="bpm" type="range" min="50" max="120" step="5" value="80" aria-label="Example tempo in beats per minute"><span>BPM</span></div><div class="actions compact"><button id="demo" class="primary">▶ Hear the rhythm</button><button id="stop-audio" class="quiet tiny">Stop sound</button></div>${audioControls()}<div class="actions"><button id="rhythm-hit" class="accent">Teacher: success!</button><button id="retry" class="quiet">Try together again</button></div><div id="feedback" class="feedback" role="status"></div></div>${footer('Team play · No microphone','<span>Numbers show duration in beats.</span>')}`);
+ $('#bpm').oninput=e=>$('#bpm-value').textContent=e.target.value;$('#demo').onclick=()=>playTracks([state.pattern],true);$('#stop-audio').onclick=stopAudio;$('#rhythm-hit').onclick=()=>{stopAudio();state.hits++;renderRhythm()};$('#retry').onclick=()=>{feedback('Try a little slower, together. Count through the rests too.');playTracks([state.pattern],true)};
+}
+function creativeConsole(performLabel){return `<div class="creative-console"><span class="countdown" id="creative-time">20</span><div class="phase-group"><strong id="phase">Ready to begin?</strong><small>20s to prepare · ${state.game==='compose'?30:20}s ${performLabel}</small></div><button id="creative-start" class="primary">Get ready</button><button id="creative-pause" class="quiet" hidden>Pause</button></div><div id="creative-result" class="hint" role="status"></div>`}
+function attachCreative(){ $('#creative-start').onclick=startCreative;$('#creative-pause').onclick=()=>{if(!creative)return;if(creative.paused){creative.deadline=Date.now()+creative.remaining;creative.paused=false;$('#creative-pause').textContent='Pause'}else{creative.remaining=Math.max(0,creative.deadline-Date.now());creative.paused=true;$('#creative-pause').textContent='Resume'}};}
+function startCreative(){creative={phase:0,deadline:Date.now()+20000,perform:state.game==='compose'?30:20,paused:false};$('#creative-start').textContent='Restart';$('#creative-pause').hidden=false;$('#creative-pause').textContent='Pause';$('#creative-result').textContent='';updateCreative()}
+function updateCreative(){if(!creative||creative.paused)return;const now=Date.now();if(now>=creative.deadline){if(creative.phase===0){creative.phase=1;creative.deadline+=creative.perform*1000;}if(now>=creative.deadline){$('#creative-time').textContent='✓';$('#phase').textContent='Round complete!';$('#creative-pause').hidden=true;$('#creative-result').textContent=state.game==='compose'?'Give your piece a title. Which musical choice made the character come alive?':state.q.question;creative=null;return;}}$('#creative-time').textContent=String(Math.max(0,Math.ceil((creative.deadline-now)/1000))).padStart(2,'0');$('#phase').textContent=creative.phase===0?'Get ready · Imagine your music':state.game==='compose'?'Play time · Your turn!':'Soundtrack time · Action!'}
+function renderCompose(){
+ const q=state.q;
+ setStage(`<div class="stage-inner">
+ <div class="stage-top"><span class="tag">You are the composer</span><span class="round">Fresh ideas, musical choices</span></div>
+ <h2>Three sparks. One new piece.</h2><p class="lead">Imagine the character. Shape the mood. Explore the material.</p>
+ <div class="tickets">
+ <div class="ticket"><small>01 · Character</small><span class="ticket-value">${q.character}</span></div>
+ <div class="ticket"><small>02 · Mood</small><span class="ticket-value">${q.mood}</span></div>
+ <div class="ticket"><small>03 · Material</small><span class="ticket-value">${q.material}</span></div></div>
+ <div class="actions"><button id="draw" class="accent">↻ Roll again</button><span class="tiny muted">Compatible ideas. A fresh combination each time.</span></div>
+ <section class="music-guide" id="mood-guide"><h3>Make it sound ${q.mood.toLowerCase()}</h3><p>${q.moodHint}</p>
+ <h3>Your musical material</h3><p>${Piano.catalog.materials.find(m=>m.id===q.ids.material).hint}</p>
+ ${q.tips?.length?`<details><summary>Try it, step by step</summary><ol>${q.tips.map(t=>`<li>${t}</li>`).join('')}</ol></details>`:''}
+ <p class="guide-note">These are starting points, not rules. Can you find another way to create the same feeling?</p></section>
+ ${creativeConsole('playing')}</div>${footer('Play solo, or add one phrase each.','<span>Listen first. Then applaud.</span>')}`);
+ $('#draw').onclick=()=>{cancelCreative();state.q=Piano.compose(state.q,state.level);renderCompose()};attachCreative();
+}
+function newSpy(){state.q=Piano.spy(state.level);state.solved=false;state.repaired=false;renderSpy()}
+function renderSpy(){setStage(`<div class="stage-inner"><div class="stage-top"><span class="tag">The rhythm repair shop</span><span class="round">Case ${state.round+1} / 3</span></div><h2>One bar has lost some beats.</h2><p class="lead"><span class="meter"><b>4</b><b>4</b></span>Each bar needs four beats. Tap the one that is incomplete.</p><div class="bars">${state.q.bars.map((bar,i)=>`<button class="bar" data-bar="${i}" aria-label="Choose bar ${i+1}"><small>Bar ${i+1}</small>${rhythmSVG(bar)}</button>`).join('')}</div><p class="legend">Crotchet = 1 · minim = 2 · semibreve = 4 · quaver = ½. A dot adds half the note’s value; the rest shown lasts 1 beat.</p><div id="feedback" class="feedback" role="status"></div><div class="actions" id="spy-actions"></div></div>${footer('Find it, fix it, then clap it.','<button class="quiet tiny" id="spy-hint">Give me a hint</button>')}`);document.querySelectorAll('[data-bar]').forEach(b=>b.onclick=()=>{if(state.solved)return;const i=Number(b.dataset.bar);if(i!==state.q.answer){b.classList.add('wrong');feedback('That bar is complete: four beats. Count the other bars.');return}state.solved=true;b.classList.add('correct');feedback('You found it! '+state.q.explanation,true);$('#spy-actions').innerHTML='<button id="repair" class="primary">Restore the missing beats</button>';$('#repair').onclick=()=>{state.repaired=true;b.innerHTML=`<small>Bar ${i+1} · repaired</small>${rhythmSVG(state.q.fixed,true)}`;feedback('Repaired! Exactly four beats. Clap the corrected bar for everyone.',true);$('#spy-actions').innerHTML='<button id="next-spy" class="primary">'+(state.round===2?'Finish the case':'Next case →')+'</button>';$('#next-spy').onclick=()=>{state.round++;if(state.round===3)win('All bars repaired!','You restored all three bars. Now make a missing-beat puzzle for your teacher.','spy');else newSpy()}}});$('#spy-hint').onclick=()=>{if(!state.solved)feedback('Add the note values. A minim lasts two beats. Two quavers together last one beat.')};}
+function renderMovie(){
+ const q=state.q;
+ setStage(`<div class="cinema"><div class="scene-icon" aria-hidden="true">${q.icon}</div><div>
+ <p class="eyebrow">YOUR TINY MOVIE · STORY CARD</p><h2 id="scene-title">${q.title}</h2><p>${q.scene}</p></div></div>
+ <div class="stage-inner"><div class="stage-top"><span class="tag">Your soundtrack studio</span>
+ <span class="round">${Piano.catalog.scenes.length} scenes · a shuffled deck</span></div>
+ <div class="actions"><button id="draw" class="accent">↻ Next scene</button><span class="tiny muted">Each scene appears once before the deck reshuffles.</span></div>
+ <section class="music-guide"><h3>A musical starting point</h3><p id="scene-hint">${q.hint}</p>
+ ${q.tips?.length?`<details><summary>Build your soundtrack</summary><ol>${q.tips.map(t=>`<li>${t}</li>`).join('')}</ol></details>`:''}
+ <p class="guide-note">Listen to the result. Keep the ideas that tell your version of the story.</p></section>
+ ${creativeConsole('music')}</div>${footer('A few carefully chosen sounds can tell a whole story.')}`);
+ $('#draw').onclick=()=>{cancelCreative();state.q=Piano.movie(state.q,state.level);renderMovie()};attachCreative();
+}
+function win(title,text,game){stopAudio();setStage(`<div class="win"><span class="win-icon" aria-hidden="true">✦</span><span class="tag">A round of applause for your musical adventure</span><h2>${title}</h2><p>${text}</p><div class="actions"><button id="again" class="primary">Play again</button><button id="another" class="quiet">Try another game →</button></div></div>`);$('#again').onclick=()=>openGame(game);$('#another').onclick=()=>{const keys=Object.keys(titles);openGame(keys[(keys.indexOf(game)+1)%keys.length])}}
+let session={remaining:300000,deadline:0,running:false};
+function updateSession(){if(session.running){session.remaining=Math.max(0,session.deadline-Date.now());if(session.remaining===0){session.running=false;$('#session-toggle').textContent='Another five minutes';$('#session-message').textContent='Time to finish. A round of applause for today’s musicians!';}}const sec=Math.ceil(session.remaining/1000);$('#session-time').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
+$('#session-toggle').onclick=()=>{if(session.running){session.remaining=Math.max(0,session.deadline-Date.now());session.running=false;$('#session-toggle').textContent='Resume timer'}else{if(session.remaining<=0)session.remaining=300000;session.deadline=Date.now()+session.remaining;session.running=true;$('#session-toggle').textContent='Pause timer';$('#session-message').textContent=''}updateSession()};
+$('#session-reset').onclick=()=>{session={remaining:300000,deadline:0,running:false};$('#session-toggle').textContent='Start timer';$('#session-message').textContent='';updateSession()};
+setInterval(()=>{updateSession();updateCreative()},100);
+document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>openGame(b.dataset.game));$('#level').onchange=()=>{try{localStorage.setItem('five-minute-level',$('#level').value)}catch(e){}openGame(state.game)};$('#help').onclick=()=>$('#help-dialog').showModal();window.addEventListener('pagehide',stopAudio);
+openGame('detective');
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
+  $('#offline-status').textContent='Offline files are ready on this device. Open this same address again if your connection drops.';
+ }).catch(()=>{$('#offline-status').textContent='Offline saving is unavailable here. Keep this page open while playing.';});
+}
+
+</script>
+</body></html>

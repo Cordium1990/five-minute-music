@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "Five-Minute Music — George Piano Studio",
+  "short_name": "Music Playroom",
+  "description": "Five playful piano classroom games, with musical prompts and fresh scene cards.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3eb",
+  "theme_color": "#204e42",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}
